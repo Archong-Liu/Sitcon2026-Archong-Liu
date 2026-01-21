@@ -2,7 +2,7 @@
 
 import { motion } from "framer-motion";
 import ImageCard from "@/components/ImageCard";
-import { Code, Shield, Cpu, RefreshCw, Globe } from "lucide-react";
+import { Code, Shield, Cpu, RefreshCw, Globe, Target } from "lucide-react";
 
 export default function Slide11() {
   const techDetails = [
@@ -31,7 +31,7 @@ export default function Slide11() {
       <div className="w-full max-w-6xl mx-auto space-y-8">
         <motion.div
           className="text-center"
-          initial={{ opacity: 0, y: -30 }}
+          initial={{ opacity: 0, y: 0 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
         >
@@ -66,7 +66,7 @@ export default function Slide11() {
               <motion.div
                 key={index}
                 className="glass-effect rounded-lg p-5 flex items-start gap-4"
-                initial={{ opacity: 0, x: -30 }}
+                initial={{ opacity: 0, x: 0 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ delay: 0.4 + index * 0.1 }}
               >
@@ -81,33 +81,61 @@ export default function Slide11() {
 
           <motion.div
             className="space-y-6"
-            initial={{ opacity: 0, x: 50 }}
+            initial={{ opacity: 0, x: 0 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.6, delay: 0.4 }}
           >
-            <ImageCard
-              title="Wispr Flow - Developer Mode"
-              alt="Wispr Flow 開發者模式"
-            />
-
-            <div className="glass-effect rounded-lg p-6">
-              <h3 className="text-lg font-semibold text-white mb-4">🏰 工程護城河</h3>
-              <div className="space-y-3">
-
-                <div className="flex items-center gap-3">
-                  <div className="w-full bg-slate-700 rounded-full h-2">
-                    <div className="bg-gradient-to-r from-purple-400 to-pink-500 h-2 rounded-full" style={{ width: "75%" }} />
+            <div className="glass-effect rounded-xl p-6">
+              <h3 className="text-lg font-semibold text-white mb-4 flex items-center gap-2">
+                <Target className="w-5 h-5 text-cyan-400" />
+                價值提升的軌跡
+              </h3>
+              <div className="relative">
+                {/* 座標軸 */}
+                <div className="w-full h-48 relative">
+                  {/* X 軸 (工程價值) */}
+                  <div className="absolute bottom-6 left-8 right-8 h-px bg-slate-600" />
+                  <div className="absolute bottom-2 left-1/2 -translate-x-1/2 text-xs text-slate-400">
+                    工程價值 →
                   </div>
-                  <span className="text-xs text-slate-400 whitespace-nowrap">技術深度</span>
-                </div>
-                <div className="flex items-center gap-3">
-                  <div className="w-full bg-slate-700 rounded-full h-2">
-                    <div className="bg-gradient-to-r from-emerald-400 to-cyan-500 h-2 rounded-full" style={{ width: "85%" }} />
+
+                  {/* Y 軸 (市場價值) */}
+                  <div className="absolute left-8 top-4 bottom-6 w-px bg-slate-600" />
+                  <div className="absolute left-4 top-1/2 -translate-y-1/2 -rotate-90 text-xs text-slate-400 whitespace-nowrap">
+                    市場價值 ↑
                   </div>
-                  <span className="text-xs text-slate-400 whitespace-nowrap">複製難度</span>
+
+                  {/* 起始點 (High Y) */}
+                  <div className="absolute left-24 top-12 w-4 h-4 bg-yellow-500 rounded-full shadow-lg">
+                    <span className="absolute -bottom-6 left-1/2 -translate-x-1/2 text-xs text-yellow-400 whitespace-nowrap">
+                      High Y
+                    </span>
+                  </div>
+
+                  {/* 終點 (High X + High Y) */}
+                  <div className="absolute right-12 top-12 w-4 h-4 bg-emerald-500 rounded-full shadow-lg">
+                    <span className="absolute -bottom-6 left-1/2 -translate-x-1/2 text-xs text-emerald-400 whitespace-nowrap">
+                      High X + High Y
+                    </span>
+                  </div>
+
+                  {/* 箭頭 */}
+                  <svg className="absolute inset-0 w-full h-full pointer-events-none">
+                    <defs>
+                      <marker id="arrowhead" markerWidth="10" markerHeight="7"
+                        refX="0" refY="3.5" orient="auto">
+                        <polygon points="0 0, 10 3.5, 0 7" fill="#10b981" />
+                      </marker>
+                    </defs>
+                    <line x1="120" y1="52" x2="400" y2="52" stroke="#10b981" stroke-opacity="0.5" strokeWidth="3" markerEnd="url(#arrowhead)" />
+                  </svg>
                 </div>
               </div>
+              <p className="text-center text-slate-400 text-sm mt-4">
+                從市場切入到技術築牆的進程
+              </p>
             </div>
+
 
             <div className="text-center text-slate-500">
               <p>從 High Y → High X + High Y</p>

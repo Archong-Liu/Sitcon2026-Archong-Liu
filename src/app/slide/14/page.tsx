@@ -71,7 +71,7 @@ export default function Slide14() {
         >
           <h2 className="text-4xl md:text-6xl font-bold mb-6">
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-purple-500 to-pink-500">
-              總結與行動
+              感謝聆聽
             </span>
           </h2>
         </motion.div>

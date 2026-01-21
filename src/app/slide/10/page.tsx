@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import ImageCard from "@/components/ImageCard";
+import wisprFlow1 from "@/assets/wisprFlow1.png";
 import { Mic, TrendingUp, Target } from "lucide-react";
 
 export default function Slide10() {
@@ -84,6 +85,7 @@ export default function Slide10() {
             transition={{ duration: 0.6, delay: 0.4 }}
           >
             <ImageCard
+              src={wisprFlow1}
               title="Wispr Flow - 語音輸入"
               alt="Wispr Flow 產品介面"
             />

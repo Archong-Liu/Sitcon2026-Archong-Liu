@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import ImageCard from "@/components/ImageCard";
+import observabilityImage from "@/assets/Observability.png";
 import { DollarSign, Cloud, Zap, TrendingDown, ScrollText, Gauge, Share2 } from "lucide-react";
 
 export default function Slide13() {
@@ -91,6 +92,7 @@ export default function Slide13() {
             transition={{ duration: 0.6, delay: 0.4 }}
           >
             <ImageCard
+              src={observabilityImage}
               title="Observability Dashboard"
               alt="Observability Dashboard 儀表板"
             />

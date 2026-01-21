@@ -115,7 +115,7 @@ export default function Slide6() {
             <div className="glass-effect rounded-xl p-6">
               <h3 className="text-lg font-semibold text-white mb-4 flex items-center gap-2">
                 <CheckCircle2 className="w-5 h-5 text-green-400" />
-                「這就對了」的特徵
+                「這可以用」的特徵
               </h3>
 
               <ul className="space-y-3">
