@@ -1,36 +1,45 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# SITCON 2026 簡報 Web App
 
-## Getting Started
+## 專案介紹
 
-First, run the development server:
+這是一個為 SITCON 2026 年會活動所開發的網頁版互動式簡報應用程式。
+簡報主題旨在探討在當今連簡報都能「Vibe Code」的時代，如何從 Product Hunt 上的案例分析中，識別出真正「有料」的 Side Project。
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+**主題：** 從 Product Hunt 看連簡報都能 Vibe Code 的現在，什麼 Side Project 算有料？
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 技術棧
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+本專案採用以下技術進行開發：
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+*   **Next.js 16 (App Router)**：用於構建高效能的 React 應用。
+*   **Tailwind CSS**：一個高度可客製化的 CSS 框架，用於快速開發響應式 UI。
+*   **Framer Motion**：用於實現流暢且富有表現力的動畫效果。
+*   **Lucide React Icons**：簡潔美觀的開源圖標庫。
 
-## Learn More
+## 啟動指南
 
-To learn more about Next.js, take a look at the following resources:
+請依照以下步驟啟動本地開發伺服器：
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1.  **安裝依賴**：
+    ```bash
+    npm install
+    # 或
+    yarn install
+    ```
+2.  **啟動開發伺服器**：
+    ```bash
+    npm run dev
+    # 或
+    yarn dev
+    ```
+3.  **瀏覽應用**：
+    打開您的瀏覽器，訪問 [http://localhost:3000](http://localhost:3000) 即可查看簡報。
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## 簡報導航
 
-## Deploy on Vercel
+*   使用 **左右方向鍵** 或 **空白鍵** 即可切換投影片。
+*   投影片總數為 14 頁。
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+---
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+_此簡報專案由Opencode Sisyphus AI Agent 協助建立與維護。_
