@@ -3,7 +3,7 @@
 import { useEffect } from "react";
 import { useRouter, usePathname } from "next/navigation";
 
-const TOTAL_SLIDES = 6;
+const TOTAL_SLIDES = 14;
 
 export default function KeyboardNavigation() {
   const router = useRouter();

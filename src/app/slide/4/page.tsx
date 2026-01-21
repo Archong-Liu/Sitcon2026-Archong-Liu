@@ -1,142 +1,103 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { useState } from "react";
-import ImageCard from "@/components/ImageCard";
+import { Compass, Target, Lightbulb, ArrowRight } from "lucide-react";
 
 export default function Slide4() {
-  const [activePoint, setActivePoint] = useState<number | null>(null);
-
-  const matrixPoints = [
-    { x: 20, y: 80, label: "語音轉文字", desc: "解決懶得打字的痛點" },
-    { x: 40, y: 60, label: "多語言支援", desc: "擴大使用者群" },
-    { x: 60, y: 40, label: "上下文理解", desc: "提升轉換準確度" },
-    { x: 80, y: 20, label: "camelCase 變數", desc: "開發者專屬痛點" },
+  const points = [
+    {
+      icon: <Compass className="w-6 h-6" />,
+      title: "Founders/開發者發布首站",
+      desc: "不從理論出發，直接觀察市場驗證",
+      color: "bg-cyan-500/20 text-cyan-400",
+    },
+    {
+      icon: <Target className="w-6 h-6" />,
+      title: "觀察問題與解方",
+      desc: "每個產品都是一個「假設 → 驗證」的實驗",
+      color: "bg-purple-500/20 text-purple-400",
+    },
+    {
+      icon: <Lightbulb className="w-6 h-6" />,
+      title: "學習對價關係",
+      desc: "什麼問題值得被解決？使用者願意付多少？",
+      color: "bg-orange-500/20 text-orange-400",
+    },
   ];
 
   return (
     <div className="slide-container">
-      <div className="w-full max-w-6xl mx-auto">
-        <motion.h2
-          className="text-3xl md:text-5xl font-bold text-center mb-8"
+      <div className="w-full max-w-5xl mx-auto space-y-10">
+        <motion.div
+          className="text-center"
           initial={{ opacity: 0, y: -30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
         >
-          <span className="text-white">Case Study: </span>
-          <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-400">
-            Wispr Flow
-          </span>
-        </motion.h2>
+          <h2 className="text-3xl md:text-5xl font-bold mb-4">
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-orange-400 to-red-500">
+              導航術
+            </span>
+            <span className="text-white">：Product Hunt 作為「想法實驗室」</span>
+          </h2>
+          <p className="text-xl text-slate-400 max-w-3xl mx-auto">
+            PH 作為「真實體驗」的起點
+          </p>
+        </motion.div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
-          <motion.div
-            className="glass-effect rounded-lg p-6"
-            initial={{ opacity: 0, x: -50 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-          >
-            <h3 className="text-lg font-semibold text-slate-300 mb-4">工程與市場矩陣</h3>
-            
-            <div className="relative aspect-square bg-slate-900/50 rounded-lg p-4">
-              <div className="absolute left-8 top-4 bottom-4 w-px bg-gradient-to-b from-cyan-500 to-transparent" />
-              <div className="absolute left-4 bottom-8 right-4 h-px bg-gradient-to-r from-transparent via-cyan-500 to-transparent" />
-              
-              <div className="absolute left-2 top-1/2 -translate-y-1/2 -rotate-90 text-xs text-slate-500 whitespace-nowrap">
-                市場價值 ↑
-              </div>
-              <div className="absolute bottom-2 left-1/2 -translate-x-1/2 text-xs text-slate-500">
-                工程複雜度 →
-              </div>
-
-              {matrixPoints.map((point, index) => (
-                <motion.div
-                  key={index}
-                  className="absolute cursor-pointer"
-                  style={{ left: `${point.x}%`, bottom: `${point.y}%` }}
-                  initial={{ scale: 0 }}
-                  animate={{ scale: 1 }}
-                  transition={{ delay: 0.5 + index * 0.1 }}
-                  onMouseEnter={() => setActivePoint(index)}
-                  onMouseLeave={() => setActivePoint(null)}
-                >
-                  <div
-                    className={`w-4 h-4 rounded-full transition-all duration-300 ${
-                      activePoint === index
-                        ? "bg-cyan-400 scale-150 shadow-lg shadow-cyan-400/50"
-                        : "bg-purple-500"
-                    }`}
-                  />
-                  {activePoint === index && (
-                    <motion.div
-                      className="absolute left-6 bottom-0 bg-slate-800 rounded px-3 py-2 text-xs whitespace-nowrap z-10"
-                      initial={{ opacity: 0, x: -10 }}
-                      animate={{ opacity: 1, x: 0 }}
-                    >
-                      <div className="font-semibold text-cyan-400">{point.label}</div>
-                      <div className="text-slate-400">{point.desc}</div>
-                    </motion.div>
-                  )}
-                </motion.div>
-              ))}
-
-              <svg className="absolute inset-0 w-full h-full pointer-events-none">
-                <motion.path
-                  d={`M ${20}% ${100 - 80}% Q ${40}% ${100 - 60}%, ${60}% ${100 - 40}% T ${80}% ${100 - 20}%`}
-                  fill="none"
-                  stroke="url(#gradient)"
-                  strokeWidth="2"
-                  strokeDasharray="5,5"
-                  initial={{ pathLength: 0 }}
-                  animate={{ pathLength: 1 }}
-                  transition={{ duration: 1.5, delay: 0.8 }}
-                />
-                <defs>
-                  <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="0%">
-                    <stop offset="0%" stopColor="#06b6d4" />
-                    <stop offset="100%" stopColor="#a855f7" />
-                  </linearGradient>
-                </defs>
-              </svg>
+        <motion.div
+          className="glass-effect rounded-xl p-8 max-w-3xl mx-auto"
+          initial={{ opacity: 0, scale: 0.95 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.5, delay: 0.2 }}
+        >
+          <div className="flex items-center gap-4 mb-6">
+            <div className="p-3 rounded-lg bg-gradient-to-br from-orange-500 to-red-500">
+              <Target className="w-8 h-8 text-white" />
             </div>
-          </motion.div>
-
-          <motion.div
-            className="space-y-6"
-            initial={{ opacity: 0, x: 50 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.6, delay: 0.4 }}
-          >
-            <ImageCard
-              title="Wispr Flow Demo"
-              alt="Wispr Flow 產品介面"
-            />
-
-            <div className="glass-effect rounded-lg p-6 space-y-4">
-              <h3 className="text-lg font-semibold text-white">論點分析</h3>
-              
-              <div className="space-y-3">
-                <div className="flex items-start gap-3">
-                  <span className="text-2xl">📍</span>
-                  <div>
-                    <div className="text-cyan-400 font-medium">Y 軸起點</div>
-                    <div className="text-slate-400 text-sm">語音轉文字 - 解決懶得打字的痛點</div>
-                  </div>
-                </div>
-                
-                <div className="flex items-start gap-3">
-                  <span className="text-2xl">🔄</span>
-                  <div>
-                    <div className="text-purple-400 font-medium">X 軸迭代</div>
-                    <div className="text-slate-400 text-sm">
-                      在解決「camelCase 變數名」等開發者痛點中積累工程價值
-                    </div>
-                  </div>
-                </div>
-              </div>
+            <div>
+              <h3 className="text-2xl font-bold text-white">為什麼是 Product Hunt？</h3>
+              <p className="text-slate-400">每天都有新產品上線，是觀察市場的最佳窗口</p>
             </div>
-          </motion.div>
-        </div>
+          </div>
+
+          <div className="space-y-4">
+            {points.map((point, index) => (
+              <motion.div
+                key={index}
+                className="flex items-start gap-4 p-4 rounded-lg bg-slate-800/50 hover:bg-slate-800 transition-colors"
+                initial={{ opacity: 0, x: -20 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.4, delay: 0.4 + index * 0.15 }}
+              >
+                <div className={`p-2 rounded-lg ${point.color}`}>
+                  {point.icon}
+                </div>
+                <div className="flex-1">
+                  <h4 className="text-lg font-semibold text-white mb-1">
+                    {point.title}
+                  </h4>
+                  <p className="text-slate-400 text-sm">{point.desc}</p>
+                </div>
+                <ArrowRight className="w-5 h-5 text-slate-600 mt-1" />
+              </motion.div>
+            ))}
+          </div>
+        </motion.div>
+
+        <motion.div
+          className="flex justify-center"
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, delay: 0.9 }}
+        >
+          <div className="glass-effect rounded-lg px-6 py-4 border-l-4 border-cyan-500">
+            <p className="text-slate-300">
+              <span className="text-cyan-400 font-semibold">核心觀點：</span>
+              與其閉門造車，不如先看看別人造了什麼車
+            </p>
+          </div>
+        </motion.div>
       </div>
     </div>
   );
