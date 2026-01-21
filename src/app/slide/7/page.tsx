@@ -40,13 +40,10 @@ export default function Slide7() {
         >
           <h2 className="text-3xl md:text-5xl font-bold mb-4">
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-pink-400 to-rose-500">
-              體驗至上
+              絲滑的登入
             </span>
-            <span className="text-white">：不需要強調 UX</span>
+            <span className="text-white">：UX 講再多，不如讓你無感</span>
           </h2>
-          <p className="text-xl text-slate-400 mb-2">
-            但要「好用」——以登入流程為例
-          </p>
         </motion.div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
@@ -56,27 +53,99 @@ export default function Slide7() {
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.6, delay: 0.2 }}
           >
-            <ImageCard
-              title="登入流程示意"
-              alt="登入流程圖片"
-            />
+            <div className="glass-effect rounded-xl p-6 space-y-4">
+              <h3 className="text-lg font-semibold text-white mb-4 flex items-center gap-2">
+                <LogIn className="w-5 h-5 text-red-400" />
+                傳統註冊：糟糕的用戶體驗
+              </h3>
 
-            <div className="glass-effect rounded-lg p-4 border-l-4 border-blue-500">
-              <div className="flex items-center gap-2 mb-2">
-                <Key className="w-4 h-4 text-blue-400" />
-                <span className="text-blue-400 font-medium">傳統註冊 vs OAuth 登入</span>
+              {/* Username Field */}
+              <div>
+                <label htmlFor="username" className="block text-sm font-medium text-slate-300 mb-1">
+                  帳號 (請記住，無法找回)
+                </label>
+                <input
+                  type="text"
+                  id="username"
+                  className="w-full p-2 bg-slate-700 border border-red-500 rounded-md text-white placeholder-red-300 focus:ring-red-500 focus:border-red-500"
+                  placeholder="請輸入一個獨特的帳號名稱"
+                />
+                <p className="mt-1 text-xs text-red-300">此帳號可能已被使用，請重試。</p>
               </div>
-              <div className="text-slate-300 text-sm space-y-1">
-                <div className="flex items-center gap-2">
-                  <span className="text-slate-500">❌ 傳統：</span>
-                  <span>填寫表單 → 驗證郵件 → 設定密碼 → 重新登入</span>
+
+              {/* Email Field */}
+              <div>
+                <label htmlFor="email" className="block text-sm font-medium text-slate-300 mb-1">
+                  電子郵件 (選填，但強烈建議填寫)
+                </label>
+                <input
+                  type="email"
+                  id="email"
+                  className="w-full p-2 bg-slate-700 border border-slate-600 rounded-md text-white placeholder-slate-400 focus:ring-blue-500 focus:border-blue-500"
+                  placeholder="不填寫可能會錯過重要通知"
+                />
+              </div>
+
+              {/* Password Field */}
+              <div>
+                <label htmlFor="password" className="block text-sm font-medium text-slate-300 mb-1">
+                  密碼
+                </label>
+                <input
+                  type="password"
+                  id="password"
+                  className="w-full p-2 bg-slate-700 border border-red-500 rounded-md text-white placeholder-red-300 focus:ring-red-500 focus:border-red-500"
+                  placeholder="請輸入您的密碼"
+                />
+                <p className="mt-1 text-xs text-red-300">密碼強度不足，必須包含大小寫字母、數字、特殊符號，且長度介於 8 到 12 個字元之間。</p>
+              </div>
+
+              {/* Confirm Password Field */}
+              <div>
+                <label htmlFor="confirmPassword" className="block text-sm font-medium text-slate-300 mb-1">
+                  確認密碼
+                </label>
+                <input
+                  type="password"
+                  id="confirmPassword"
+                  className="w-full p-2 bg-slate-700 border border-slate-600 rounded-md text-white placeholder-slate-400 focus:ring-blue-500 focus:border-blue-500"
+                  placeholder="請再次輸入您的密碼"
+                />
+                <p className="mt-1 text-xs text-red-300">密碼不一致。</p>
+              </div>
+
+              {/* Captcha Field */}
+              <div className="flex items-center gap-4">
+                <div className="flex-1">
+                  <label htmlFor="captcha" className="block text-sm font-medium text-slate-300 mb-1">
+                    驗證碼 (區分大小寫)
+                  </label>
+                  <input
+                    type="text"
+                    id="captcha"
+                    className="w-full p-2 bg-slate-700 border border-slate-600 rounded-md text-white placeholder-slate-400 focus:ring-blue-500 focus:border-blue-500"
+                    placeholder="請輸入右側驗證碼"
+                  />
                 </div>
-                <div className="flex items-center gap-2">
-                  <span className="text-cyan-400">✅ OAuth：</span>
-                  <span>點擊按鈕 → 授權 → 完成</span>
+                <div className="w-24 h-10 bg-slate-600 text-white flex items-center justify-center rounded-md text-sm font-bold tracking-widest">
+                  aB1yX
                 </div>
               </div>
+
+              {/* Submit Button */}
+              <button
+                type="submit"
+                className="w-full py-2 px-4 bg-slate-600 text-slate-400 font-bold rounded-md cursor-not-allowed opacity-50"
+                disabled
+              >
+                確認註冊 (按鈕尚不可用)
+              </button>
+              <p className="text-xs text-slate-500 text-center mt-2">
+                點擊註冊即表示您同意本網站的<a href="#" className="underline text-red-400">所有條款和條件</a>，且將不會向您發送確認信。
+              </p>
             </div>
+
+            
           </motion.div>
 
           <motion.div

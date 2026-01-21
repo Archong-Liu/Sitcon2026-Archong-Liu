@@ -7,7 +7,7 @@ export default function Slide4() {
   const points = [
     {
       icon: <Compass className="w-6 h-6" />,
-      title: "Founders/開發者發布首站",
+      title: "Founders&開發者發布首站",
       desc: "不從理論出發，直接觀察市場驗證",
       color: "bg-cyan-500/20 text-cyan-400",
     },
@@ -36,9 +36,9 @@ export default function Slide4() {
         >
           <h2 className="text-3xl md:text-5xl font-bold mb-4">
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-orange-400 to-red-500">
-              導航術
+              如果沒想法，
             </span>
-            <span className="text-white">：Product Hunt 作為「想法實驗室」</span>
+            <span className="text-white">就上Product Hunt</span>
           </h2>
           <p className="text-xl text-slate-400 max-w-3xl mx-auto">
             PH 作為「真實體驗」的起點

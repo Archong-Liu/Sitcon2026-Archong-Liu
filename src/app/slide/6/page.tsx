@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import ImageCard from "@/components/ImageCard";
+import workflowImage from "@/assets/workflow.png";
 import { Workflow, Zap, CheckCircle2, ArrowRight, Image, Languages, Home } from "lucide-react";
 
 export default function Slide6() {
@@ -42,7 +43,7 @@ export default function Slide6() {
             <span className="text-white">：工作流的軟體化</span>
           </h2>
           <p className="text-xl text-slate-400 max-w-3xl mx-auto">
-            觀察那些讓人覺得「這就對了」的軟體
+            觀察那些讓人覺得「這可以用」的軟體
           </p>
         </motion.div>
 
@@ -106,6 +107,7 @@ export default function Slide6() {
             transition={{ duration: 0.6, delay: 0.3 }}
           >
             <ImageCard
+              src={workflowImage}
               title="Workflow 自動化示意"
               alt="工作流軟體化截圖"
             />

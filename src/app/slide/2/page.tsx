@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import Image from "next/image";
+import speakerProfile from "@/assets/speakerProfile.jpg";
 
 export default function Slide2() {
   return (
@@ -16,21 +17,7 @@ export default function Slide2() {
           <div className="relative">
             <div className="absolute -inset-1 bg-gradient-to-r from-cyan-500 via-purple-500 to-pink-500 rounded-full blur-md opacity-75 animate-pulse" />
             <div className="relative w-64 h-64 md:w-80 md:h-80 rounded-full overflow-hidden border-4 border-slate-800">
-              <div className="absolute inset-0 bg-gradient-to-br from-slate-700 to-slate-800 flex items-center justify-center">
-                <svg
-                  className="w-24 h-24 text-slate-600"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={1.5}
-                    d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"
-                  />
-                </svg>
-              </div>
+              <Image src={speakerProfile} alt="講者照片" fill className="object-cover" />
             </div>
           </div>
         </motion.div>
@@ -45,7 +32,7 @@ export default function Slide2() {
             <h2 className="text-4xl md:text-5xl font-bold text-white mb-2">
               劉國強
             </h2>
-            <p className="text-xl text-cyan-400 font-mono">@ArchongLiu</p>
+            <p className="text-xl text-cyan-400 font-mono">@Archong-Liu</p>
           </div>
 
           <div className="space-y-4">
@@ -73,7 +60,7 @@ export default function Slide2() {
           </div>
 
           <div className="flex flex-wrap gap-2">
-            {["#FinOps", "#CloudNative", "#鬼轉"].map((tag) => (
+            {["#FinOps", "#CloudNative", "#文組鬼轉"].map((tag) => (
               <span
                 key={tag}
                 className="px-3 py-1 text-sm font-mono rounded-full bg-gradient-to-r from-cyan-500/20 to-purple-500/20 border border-cyan-500/30 text-cyan-300"

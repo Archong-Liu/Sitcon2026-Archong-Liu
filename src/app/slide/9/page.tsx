@@ -32,7 +32,7 @@ export default function Slide9() {
             工程價值 <span className="text-red-400">≠</span> 工程難度
           </p>
           <p className="text-xl text-slate-400">
-            真正的價值在於「<span className="text-cyan-400 font-bold">取捨的藝術</span>」
+            問題的解法是否「<span className="text-cyan-400 font-bold">足夠聰明</span>」
           </p>
         </motion.div>
 

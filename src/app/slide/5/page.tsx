@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import ImageCard from "@/components/ImageCard";
+import PHscreenshot1 from "@/assets/PHscreenshot1.png";
 import { Eye, MessageSquare, ThumbsUp, AlertCircle } from "lucide-react";
 
 export default function Slide5() {
@@ -56,6 +57,7 @@ export default function Slide5() {
             transition={{ duration: 0.6, delay: 0.2 }}
           >
             <ImageCard
+              src={PHscreenshot1}
               title="Product Hunt 產品頁面"
               alt="Product Hunt 產品介紹截圖"
             />

@@ -6,19 +6,19 @@ import { GitBranch, Circle, ArrowRight } from "lucide-react";
 export default function Slide12() {
   const decisions = [
     {
-      question: "需要即時處理？",
-      yes: "考慮 WebSocket / SSE",
-      no: "REST API 足矣",
+      question: "產品更重視即時可用？",
+      yes: "允許暫時不一致，先回應使用者 (如 Wispr Flow)",
+      no: "確保所有資料強一致，可能增加延遲",
     },
     {
-      question: "流量可預測？",
-      yes: "Container / VM",
-      no: "Serverless 按需計費",
+      question: "處理延遲對用戶體驗影響大？",
+      yes: "投入低延遲串流/高併發架構 (如 Wispr Flow)",
+      no: "批次處理或容忍較高延遲",
     },
     {
-      question: "需要強一致性？",
-      yes: "傳統 RDBMS",
-      no: "NoSQL / 最終一致",
+      question: "開發桌面應用程式，開發速度是首要考量？",
+      yes: "採用跨平台框架 (如 Electron)",
+      no: "選擇原生桌面框架 (如 Swift/Kotlin Multiplatform)",
     },
   ];
 
@@ -35,7 +35,7 @@ export default function Slide12() {
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-cyan-400">
               Trade-off 思維
             </span>
-            <span className="text-white">：為什麼這樣跑？</span>
+            <span className="text-white">："Everything is a trade-off"</span>
           </h2>
         </motion.div>
 
@@ -47,8 +47,8 @@ export default function Slide12() {
         >
           <GitBranch className="w-12 h-12 text-emerald-400 mx-auto mb-4" />
           <p className="text-xl text-white">
-            代碼會膨脹，但<br />
-            「<span className="text-emerald-400 font-bold">決定不寫什麼</span>」的能力不會
+            在AI之後，跑得起來的專案隨處可見<br />
+            「<span className="text-emerald-400 font-bold">能點出選擇這樣跑的原因</span>」才是重點
           </p>
         </motion.div>
 

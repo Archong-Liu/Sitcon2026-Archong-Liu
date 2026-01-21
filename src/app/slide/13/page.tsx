@@ -2,30 +2,30 @@
 
 import { motion } from "framer-motion";
 import ImageCard from "@/components/ImageCard";
-import { DollarSign, Cloud, Zap, TrendingDown } from "lucide-react";
+import { DollarSign, Cloud, Zap, TrendingDown, ScrollText, Gauge, Share2 } from "lucide-react";
 
 export default function Slide13() {
-  const strategies = [
+  const observabilityPillars = [
     {
-      icon: <Zap className="w-6 h-6" />,
-      title: "冷啟動優化",
-      desc: "Provisioned Concurrency vs 接受延遲",
-      saving: "成本 +40% vs 延遲 +200ms",
-      color: "text-yellow-400",
+      icon: <ScrollText className="w-6 h-6" />,
+      title: "Log (日誌)",
+      desc: "記錄系統事件，追蹤用戶行為路徑",
+      purpose: "了解「發生了什麼」",
+      color: "text-red-400",
     },
     {
-      icon: <TrendingDown className="w-6 h-6" />,
-      title: "Right-sizing",
-      desc: "根據實際使用調整記憶體配置",
-      saving: "平均節省 30% 成本",
-      color: "text-emerald-400",
+      icon: <Gauge className="w-6 h-6" />,
+      title: "Metric (指標)",
+      desc: "量化系統性能，監控關鍵健康數據",
+      purpose: "了解「系統表現如何」",
+      color: "text-blue-400",
     },
     {
-      icon: <Cloud className="w-6 h-6" />,
-      title: "混合架構",
-      desc: "高頻固定 + 低頻 Serverless",
-      saving: "最佳性價比組合",
-      color: "text-cyan-400",
+      icon: <Share2 className="w-6 h-6" />,
+      title: "Trace (追蹤)",
+      desc: "跨服務請求追蹤，定位問題根源",
+      purpose: "了解「為何發生此問題」",
+      color: "text-purple-400",
     },
   ];
 
@@ -40,11 +40,11 @@ export default function Slide13() {
         >
           <h2 className="text-3xl md:text-5xl font-bold mb-4">
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-cyan-500">
-              FinOps 實踐
+              產品上線之後
             </span>
-            <span className="text-white">：效能與成本的對話</span>
+            <span className="text-white">：你的「營運思維」是？</span>
           </h2>
-          <p className="text-xl text-slate-400">以 Serverless 為例</p>
+          <p className="text-xl text-slate-400">從 Observability 建立用戶信任</p>
         </motion.div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
@@ -56,18 +56,17 @@ export default function Slide13() {
           >
             <div className="glass-effect rounded-lg p-6 border-l-4 border-emerald-500">
               <div className="flex items-center gap-3 mb-3">
-                <DollarSign className="w-6 h-6 text-emerald-400" />
-                <span className="font-semibold text-emerald-400">FinOps 核心思維</span>
+                <span className="font-semibold text-emerald-400">營運思維核心</span>
               </div>
               <p className="text-white text-lg mb-2">
-                不是「省錢」，而是「讓每一分錢都有價值」
+                從「跑起來」到「穩定運行，持續成長」
               </p>
               <p className="text-slate-400 text-sm">
-                在資源有限下，做最聰明的工程取捨
+                數據是了解用戶與產品的唯一客觀基礎
               </p>
             </div>
 
-            {strategies.map((item, index) => (
+            {observabilityPillars.map((item, index) => (
               <motion.div
                 key={index}
                 className="glass-effect rounded-lg p-5 flex items-start gap-4"
@@ -79,7 +78,7 @@ export default function Slide13() {
                 <div className="flex-1">
                   <h3 className={`font-semibold ${item.color} mb-1`}>{item.title}</h3>
                   <p className="text-slate-300 text-sm mb-2">{item.desc}</p>
-                  <p className="text-xs text-slate-500 font-mono">{item.saving}</p>
+                  <p className="text-xs text-slate-500 font-mono">{item.purpose}</p>
                 </div>
               </motion.div>
             ))}
@@ -92,8 +91,8 @@ export default function Slide13() {
             transition={{ duration: 0.6, delay: 0.4 }}
           >
             <ImageCard
-              title="Cost Explorer Dashboard"
-              alt="AWS Cost Explorer 儀表板"
+              title="Observability Dashboard"
+              alt="Observability Dashboard 儀表板"
             />
 
             <div className="glass-effect rounded-lg p-6">
@@ -101,15 +100,15 @@ export default function Slide13() {
               <ul className="space-y-3 text-sm">
                 <li className="flex items-start gap-2 text-slate-300">
                   <span className="w-2 h-2 bg-cyan-400 rounded-full mt-2" />
-                  <span>先跑起來，再優化。過早優化是萬惡之源</span>
+                  <span>埋點與日誌標準化：確保數據有價值，而非雜訊</span>
                 </li>
                 <li className="flex items-start gap-2 text-slate-300">
                   <span className="w-2 h-2 bg-purple-400 rounded-full mt-2" />
-                  <span>設定成本警報，讓數據說話</span>
+                  <span>建立關鍵指標儀表板：一眼洞悉產品健康與用戶體驗</span>
                 </li>
                 <li className="flex items-start gap-2 text-slate-300">
                   <span className="w-2 h-2 bg-pink-400 rounded-full mt-2" />
-                  <span>定期 Review，成本優化是持續的過程</span>
+                  <span>培養用戶回饋循環：從數據到人，不斷迭代改進</span>
                 </li>
               </ul>
             </div>

@@ -11,8 +11,8 @@ export default function Slide3() {
   const startTimeRef = useRef<number>(Date.now());
 
   // 目標數字 (GitHub Octoverse 2025 風格數據)
-  const targetRepos = 420_000_000; // 4.2 億
-  const targetDevs = 100_000_000; // 1 億開發者
+  const targetReposPerMinute = 230; // 約 230 個 / 分鐘
+  const targetDevsPerSecond = 1; // 約 1 個 / 秒
 
   useEffect(() => {
     const duration = 2500; // 動畫時長
@@ -25,8 +25,8 @@ export default function Slide3() {
       // Ease out cubic
       const easeOut = 1 - Math.pow(1 - progress, 3);
 
-      setRepoCount(Math.floor(targetRepos * easeOut));
-      setDevCount(Math.floor(targetDevs * easeOut));
+      setRepoCount(Math.floor(targetReposPerMinute * easeOut));
+      setDevCount(Math.floor(targetDevsPerSecond * easeOut));
 
       if (progress < 1) {
         animationRef.current = requestAnimationFrame(animate);
@@ -46,15 +46,15 @@ export default function Slide3() {
     {
       icon: <GitBranch className="w-8 h-8" />,
       value: repoCount,
-      label: "公開 Repositories",
-      suffix: "+",
+      label: "每分鐘新增 Repositories",
+      suffix: "個",
       color: "from-cyan-400 to-blue-500",
     },
     {
       icon: <Users className="w-8 h-8" />,
       value: devCount,
-      label: "開發者",
-      suffix: "+",
+      label: "每秒新增開發者",
+      suffix: "個",
       color: "from-purple-400 to-pink-500",
     },
   ];
@@ -70,12 +70,12 @@ export default function Slide3() {
         >
           <h2 className="text-3xl md:text-5xl font-bold mb-4">
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-orange-400 to-red-500">
-              數據震撼
+              老登，時代變了
             </span>
-            <span className="text-white">：代碼通膨的現狀</span>
+            <span className="text-white">：AI帶來技術平權</span>
           </h2>
           <p className="text-xl text-slate-400">
-            GitHub Octoverse 2025
+            GitHub Octoverse 2025 增長報告
           </p>
         </motion.div>
 
@@ -114,11 +114,11 @@ export default function Slide3() {
             </div>
             <div>
               <h3 className="text-lg font-semibold text-white mb-1">
-                代碼通膨意味著什麼？
+                這意味著什麼？
               </h3>
               <p className="text-slate-400">
                 當 AI 讓每個人都能寫程式，<span className="text-cyan-400 font-semibold">「寫得出來」不再稀奇</span>，
-                真正的價值在於<span className="text-purple-400 font-semibold">「解決什麼問題」</span>
+                真正的價值在於<span className="text-purple-400 font-semibold">「用什麼方式解決什麼問題」</span>
               </p>
             </div>
           </div>
@@ -132,7 +132,7 @@ export default function Slide3() {
         >
           <div className="flex items-center gap-2 text-slate-500">
             <Code2 className="w-5 h-5" />
-            <span className="text-sm font-mono">每秒都有新的 repo 誕生</span>
+            <span className="text-sm font-mono">代碼增長持續加速</span>
           </div>
         </motion.div>
       </div>

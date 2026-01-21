@@ -1,35 +1,17 @@
 "use client";
 
 import Image from "next/image";
-import { useState, useEffect } from "react";
+import type { StaticImageData } from "next/image";
 
 interface ImageCardProps {
-  src?: string;
+  src?: string | StaticImageData;
   alt?: string;
   title?: string;
   className?: string;
 }
 
 export default function ImageCard({ src, alt = "Screenshot", title, className = "" }: ImageCardProps) {
-  const [imageExists, setImageExists] = useState(false);
-  const [isLoading, setIsLoading] = useState(true);
-
-  useEffect(() => {
-    if (src) {
-      const img = new window.Image();
-      img.onload = () => {
-        setImageExists(true);
-        setIsLoading(false);
-      };
-      img.onerror = () => {
-        setImageExists(false);
-        setIsLoading(false);
-      };
-      img.src = src;
-    } else {
-      setIsLoading(false);
-    }
-  }, [src]);
+  const hasSrc = !!src;
 
   return (
     <div className={`rounded-lg overflow-hidden shadow-2xl glass-effect ${className}`}>
@@ -45,11 +27,7 @@ export default function ImageCard({ src, alt = "Screenshot", title, className = 
       </div>
 
       <div className="relative aspect-video bg-slate-800">
-        {isLoading ? (
-          <div className="absolute inset-0 flex items-center justify-center">
-            <div className="animate-pulse text-slate-500">Loading...</div>
-          </div>
-        ) : imageExists && src ? (
+        {hasSrc ? (
           <Image
             src={src}
             alt={alt}

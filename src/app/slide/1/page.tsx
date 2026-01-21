@@ -41,7 +41,7 @@ export default function Slide1() {
           className="mt-12"
         >
           <span className="text-slate-500 text-lg font-mono">
-            SITCON 2026
+            SITCON 2026 Speaker @Archong-Liu
           </span>
         </motion.div>
       </div>

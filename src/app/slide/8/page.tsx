@@ -64,9 +64,9 @@ export default function Slide8() {
         >
           <h2 className="text-3xl md:text-5xl font-bold mb-4">
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-purple-500">
-              價值四象限
+              什麼 Side Project 值得你爆肝？
             </span>
-            <span className="text-white">：工程與市場矩陣</span>
+            <span className="text-white"> (價值四象限)</span>
           </h2>
         </motion.div>
 
