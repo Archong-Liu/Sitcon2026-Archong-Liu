@@ -13,7 +13,8 @@
     "react": "19.2.3",
     "react-dom": "19.2.3",
     "framer-motion": "^11.0.3",
-    "lucide-react": "^0.460.0"
+    "lucide-react": "^0.460.0",
+    "react-qr-code": "^2.0.12"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
