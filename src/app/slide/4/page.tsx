@@ -1,27 +1,31 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Compass, Target, Lightbulb, ArrowRight } from "lucide-react";
+import { Sparkles, Target, Users, Lightbulb } from "lucide-react";
 
 export default function Slide4() {
-  const points = [
+  const perspectives = [
     {
-      icon: <Compass className="w-6 h-6" />,
-      title: "Founders&開發者發布首站",
-      desc: "不從理論出發，直接觀察市場驗證",
-      color: "bg-cyan-500/20 text-cyan-400",
+      icon: <Sparkles className="w-6 h-6" />,
+      title: "Good Journey？",
+      desc: "這個 Side Project 讓我學會了...",
+      examples: [
+        "新的技術框架",
+        "團隊協作的經驗",
+        "產品開發的流程"
+      ],
+      color: "text-purple-400",
     },
     {
       icon: <Target className="w-6 h-6" />,
-      title: "觀察問題與解方",
-      desc: "每個產品都是一個「假設 → 驗證」的實驗",
-      color: "bg-purple-500/20 text-purple-400",
-    },
-    {
-      icon: <Lightbulb className="w-6 h-6" />,
-      title: "學習對價關係",
-      desc: "什麼問題值得被解決？使用者願意付多少？",
-      color: "bg-orange-500/20 text-orange-400",
+      title: "Nice Value？",
+      desc: "這個產品解決了真實的問題...",
+      examples: [
+        "提升工作效率",
+        "改善用戶體驗",
+        "創造商業價值"
+      ],
+      color: "text-blue-400",
     },
   ];
 
@@ -35,68 +39,61 @@ export default function Slide4() {
           transition={{ duration: 0.6 }}
         >
           <h2 className="text-3xl md:text-5xl font-bold mb-4">
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-orange-400 to-red-500">
-              如果沒想法，
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-cyan-500">
+              Side Project 該不該做？
             </span>
-            <span className="text-white">就上Product Hunt</span>
+            <span className="text-white">：想像你正向別人介紹</span>
           </h2>
-          <p className="text-xl text-slate-400 max-w-3xl mx-auto">
-            PH 作為「真實體驗」的起點
+          <p className="text-xl text-slate-400">
+            你想講出的故事是甚麼？
           </p>
         </motion.div>
 
-        <motion.div
-          className="glass-effect rounded-xl p-8 max-w-3xl mx-auto"
-          initial={{ opacity: 0, scale: 0.95 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.5, delay: 0.2 }}
-        >
-          <div className="flex items-center gap-4 mb-6">
-            <div className="p-3 rounded-lg bg-gradient-to-br from-orange-500 to-red-500">
-              <Target className="w-8 h-8 text-white" />
-            </div>
-            <div>
-              <h3 className="text-2xl font-bold text-white">為什麼是 Product Hunt？</h3>
-              <p className="text-slate-400">每天都有新產品上線，是觀察市場的最佳窗口</p>
-            </div>
-          </div>
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+          {perspectives.map((perspective, index) => (
+            <motion.div
+              key={index}
+              className="glass-effect rounded-xl p-6"
+              initial={{ opacity: 0, x: index === 0 ? -50 : 50 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.6, delay: 0.4 + index * 0.2 }}
+            >
+              <div className="flex items-center gap-3 mb-4">
+                <div className={`p-2 rounded-lg bg-gradient-to-br ${perspective.color.replace("text-", "from-").replace("text-", "to-")} text-white`}>
+                  {perspective.icon}
+                </div>
+                <h3 className={`text-xl font-semibold ${perspective.color}`}>
+                  {perspective.title}
+                </h3>
+              </div>
 
-          <div className="space-y-4">
-            {points.map((point, index) => (
-              <motion.div
-                key={index}
-                className="flex items-start gap-4 p-4 rounded-lg bg-slate-800/50 hover:bg-slate-800 transition-colors"
-                initial={{ opacity: 0, x: -20 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.4, delay: 0.4 + index * 0.15 }}
-              >
-                <div className={`p-2 rounded-lg ${point.color}`}>
-                  {point.icon}
-                </div>
-                <div className="flex-1">
-                  <h4 className="text-lg font-semibold text-white mb-1">
-                    {point.title}
-                  </h4>
-                  <p className="text-slate-400 text-sm">{point.desc}</p>
-                </div>
-                <ArrowRight className="w-5 h-5 text-slate-600 mt-1" />
-              </motion.div>
-            ))}
-          </div>
-        </motion.div>
+              <p className="text-slate-300 mb-4">{perspective.desc}</p>
+
+              <div className="space-y-2">
+                <h4 className="text-sm text-slate-400 mb-2">你可能會說...</h4>
+                {perspective.examples.map((example, exampleIndex) => (
+                  <div key={exampleIndex} className="flex items-center gap-2 text-slate-300 text-sm">
+                    <span className="w-1.5 h-1.5 bg-cyan-400 rounded-full flex-shrink-0" />
+                    <span>{example}</span>
+                  </div>
+                ))}
+              </div>
+            </motion.div>
+          ))}
+        </div>
 
         <motion.div
-          className="flex justify-center"
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.9 }}
+          className="glass-effect rounded-lg p-6 max-w-2xl mx-auto border-l-4 border-purple-500"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 1 }}
         >
-          <div className="glass-effect rounded-lg px-6 py-4 border-l-4 border-cyan-500">
-            <p className="text-slate-300">
-              <span className="text-cyan-400 font-semibold">核心觀點：</span>
-              與其閉門造車，不如先看看別人造了什麼車
-            </p>
-          </div>
+          <p className="text-slate-300">
+            💡 <span className="text-purple-400 font-semibold">方法論：</span>
+            從你想像的介紹語中，就能看出這個 Side Project 的真正目的和價值。
+            <br />
+            這將幫助你決定要打造<span className="text-cyan-400">學習歷程</span>還是<span className="text-emerald-400">商業產品</span>。
+          </p>
         </motion.div>
       </div>
     </div>

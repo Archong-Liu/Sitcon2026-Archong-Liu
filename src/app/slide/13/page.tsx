@@ -1,38 +1,30 @@
 "use client";
 
 import { motion } from "framer-motion";
-import ImageCard from "@/components/ImageCard";
-import observabilityImage from "@/assets/Observability.png";
-import { DollarSign, Cloud, Zap, TrendingDown, ScrollText, Gauge, Share2 } from "lucide-react";
+import { GitBranch, Circle, ArrowRight } from "lucide-react";
 
 export default function Slide13() {
-  const observabilityPillars = [
+  const decisions = [
     {
-      icon: <ScrollText className="w-6 h-6" />,
-      title: "Log (日誌)",
-      desc: "記錄系統事件，追蹤用戶行為路徑",
-      purpose: "了解「發生了什麼」",
-      color: "text-red-400",
+      question: "產品更重視即時可用？",
+      yes: "允許暫時不一致，先回應使用者 (如 Wispr Flow)",
+      no: "確保所有資料強一致，可能增加延遲",
     },
     {
-      icon: <Gauge className="w-6 h-6" />,
-      title: "Metric (指標)",
-      desc: "量化系統性能，監控關鍵健康數據",
-      purpose: "了解「系統表現如何」",
-      color: "text-blue-400",
+      question: "處理延遲對用戶體驗影響大？",
+      yes: "投入低延遲串流/高併發架構 (如 Wispr Flow)",
+      no: "批次處理或容忍較高延遲",
     },
     {
-      icon: <Share2 className="w-6 h-6" />,
-      title: "Trace (追蹤)",
-      desc: "跨服務請求追蹤，定位問題根源",
-      purpose: "了解「為何發生此問題」",
-      color: "text-purple-400",
+      question: "開發桌面應用程式，開發速度是首要考量？",
+      yes: "採用跨平台框架 (如 Electron)",
+      no: "選擇原生桌面框架 (如 Swift/Kotlin Multiplatform)",
     },
   ];
 
   return (
     <div className="slide-container">
-      <div className="w-full max-w-6xl mx-auto space-y-8">
+      <div className="w-full max-w-5xl mx-auto space-y-8">
         <motion.div
           className="text-center"
           initial={{ opacity: 0, y: -30 }}
@@ -40,82 +32,72 @@ export default function Slide13() {
           transition={{ duration: 0.6 }}
         >
           <h2 className="text-3xl md:text-5xl font-bold mb-4">
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-cyan-500">
-              產品上線之後
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-cyan-400">
+              Trade-off 思維
             </span>
-            <span className="text-white">：你的「營運思維」是？</span>
+            <span className="text-white">："Everything is a trade-off"</span>
           </h2>
-          <p className="text-xl text-slate-400">從 Observability 建立用戶信任</p>
         </motion.div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-          <motion.div
-            className="space-y-4"
-            initial={{ opacity: 0, x: -50 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-          >
-            <div className="glass-effect rounded-lg p-6 border-l-4 border-emerald-500">
-              <div className="flex items-center gap-3 mb-3">
-                <span className="font-semibold text-emerald-400">營運思維核心</span>
+        <motion.div
+          className="glass-effect rounded-2xl p-8 text-center"
+          initial={{ opacity: 0, scale: 0.95 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.6, delay: 0.2 }}
+        >
+          <GitBranch className="w-12 h-12 text-emerald-400 mx-auto mb-4" />
+          <p className="text-xl text-white">
+            在AI之後，跑得起來的專案隨處可見<br />
+            「<span className="text-emerald-400 font-bold">能點出選擇這樣跑的原因</span>」才是重點
+          </p>
+        </motion.div>
+
+        <motion.div
+          className="space-y-4"
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.4 }}
+        >
+          <h3 className="text-lg font-semibold text-slate-300 mb-4">技術選型決策樹</h3>
+          
+          {decisions.map((item, index) => (
+            <motion.div
+              key={index}
+              className="glass-effect rounded-lg p-5"
+              initial={{ opacity: 0, x: -30 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ delay: 0.5 + index * 0.15 }}
+            >
+              <div className="flex items-center gap-4 mb-3">
+                <Circle className="w-4 h-4 text-cyan-400 fill-cyan-400" />
+                <span className="text-white font-medium">{item.question}</span>
               </div>
-              <p className="text-white text-lg mb-2">
-                從「跑起來」到「穩定運行，持續成長」
-              </p>
-              <p className="text-slate-400 text-sm">
-                數據是了解用戶與產品的唯一客觀基礎
-              </p>
-            </div>
-
-            {observabilityPillars.map((item, index) => (
-              <motion.div
-                key={index}
-                className="glass-effect rounded-lg p-5 flex items-start gap-4"
-                initial={{ opacity: 0, x: -30 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ delay: 0.4 + index * 0.1 }}
-              >
-                <div className={`${item.color} mt-1`}>{item.icon}</div>
-                <div className="flex-1">
-                  <h3 className={`font-semibold ${item.color} mb-1`}>{item.title}</h3>
-                  <p className="text-slate-300 text-sm mb-2">{item.desc}</p>
-                  <p className="text-xs text-slate-500 font-mono">{item.purpose}</p>
+              <div className="ml-8 grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div className="flex items-center gap-2">
+                  <span className="text-emerald-400 text-sm font-mono">YES →</span>
+                  <span className="text-slate-300 text-sm">{item.yes}</span>
                 </div>
-              </motion.div>
-            ))}
-          </motion.div>
+                <div className="flex items-center gap-2">
+                  <span className="text-orange-400 text-sm font-mono">NO →</span>
+                  <span className="text-slate-300 text-sm">{item.no}</span>
+                </div>
+              </div>
+            </motion.div>
+          ))}
+        </motion.div>
 
-          <motion.div
-            className="space-y-6"
-            initial={{ opacity: 0, x: 50 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.6, delay: 0.4 }}
-          >
-            <ImageCard
-              src={observabilityImage}
-              title="Observability Dashboard"
-              alt="Observability Dashboard 儀表板"
-            />
-
-            <div className="glass-effect rounded-lg p-6">
-              <h3 className="text-lg font-semibold text-white mb-4">💡 實戰建議</h3>
-              <ul className="space-y-3 text-sm">
-                <li className="flex items-start gap-2 text-slate-300">
-                  <span className="w-2 h-2 bg-cyan-400 rounded-full mt-2" />
-                  <span>埋點與日誌標準化：確保數據有價值，而非雜訊</span>
-                </li>
-                <li className="flex items-start gap-2 text-slate-300">
-                  <span className="w-2 h-2 bg-purple-400 rounded-full mt-2" />
-                  <span>建立關鍵指標儀表板：一眼洞悉產品健康與用戶體驗</span>
-                </li>
-                <li className="flex items-start gap-2 text-slate-300">
-                  <span className="w-2 h-2 bg-pink-400 rounded-full mt-2" />
-                  <span>培養用戶回饋循環：從數據到人，不斷迭代改進</span>
-                </li>
-              </ul>
-            </div>
-          </motion.div>
-        </div>
+        <motion.div
+          className="glass-effect rounded-lg p-6 max-w-2xl mx-auto border-l-4 border-purple-500"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 1 }}
+        >
+          <p className="text-slate-300">
+            💡 每個「不選擇」都是一個<span className="text-purple-400">有意識的決定</span>，
+            <br />
+            而不是「還沒做到」
+          </p>
+        </motion.div>
       </div>
     </div>
   );

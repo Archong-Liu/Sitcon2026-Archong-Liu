@@ -1,37 +1,36 @@
 "use client";
 
 import { motion } from "framer-motion";
-import ImageCard from "@/components/ImageCard";
-import PHscreenshot1 from "@/assets/PHscreenshot1.png";
-import { Eye, MessageSquare, ThumbsUp, AlertCircle } from "lucide-react";
+import { Compass, Target, Lightbulb, ArrowRight, MessageSquare, TrendingUp, Users } from "lucide-react";
 
 export default function Slide5() {
-  const observations = [
+  const learningPoints = [
     {
-      icon: <Eye className="w-5 h-5" />,
-      text: "產品的 One-liner 如何吸引注意",
-      highlight: "第一印象",
+      icon: <MessageSquare className="w-6 h-6" />,
+      title: "Storytelling 技巧",
+      desc: "觀察創辦人如何用簡潔有力的語言，講出產品背後的故事",
+      value: "學會用故事說服別人",
+      color: "bg-cyan-500/20 text-cyan-400",
     },
     {
-      icon: <MessageSquare className="w-5 h-5" />,
-      text: "評論區的真實回饋與抱怨",
-      highlight: "痛點挖掘",
+      icon: <TrendingUp className="w-6 h-6" />,
+      title: "技術推廣的方法",
+      desc: "學習如何把複雜的技術概念，轉化為大眾能理解的價值",
+      value: "提升溝通與表達能力",
+      color: "bg-purple-500/20 text-purple-400",
     },
     {
-      icon: <ThumbsUp className="w-5 h-5" />,
-      text: "Upvote 數量反映市場共鳴",
-      highlight: "驗證信號",
-    },
-    {
-      icon: <AlertCircle className="w-5 h-5" />,
-      text: "使用者提出的改進建議",
-      highlight: "迭代方向",
+      icon: <Users className="w-6 h-6" />,
+      title: "市場定位的藝術",
+      desc: "理解產品如何找到目標用戶，並創造差異化價值",
+      value: "培養商業思維",
+      color: "bg-orange-500/20 text-orange-400",
     },
   ];
 
   return (
     <div className="slide-container">
-      <div className="w-full max-w-6xl mx-auto space-y-8">
+      <div className="w-full max-w-5xl mx-auto space-y-10">
         <motion.div
           className="text-center"
           initial={{ opacity: 0, y: -30 }}
@@ -39,81 +38,72 @@ export default function Slide5() {
           transition={{ duration: 0.6 }}
         >
           <h2 className="text-3xl md:text-5xl font-bold mb-4">
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-500">
-              觀察實戰 (一)
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-orange-400 to-red-500">
+              如果沒想法，
             </span>
-            <span className="text-white">：讀懂真實的需求</span>
+            <span className="text-white">就上Product Hunt</span>
           </h2>
           <p className="text-xl text-slate-400 max-w-3xl mx-auto">
-            看看別人的軟體是如何處理日常瑣事的
+            Story tellers 都在這裡
           </p>
         </motion.div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
-          <motion.div
-            className="space-y-4"
-            initial={{ opacity: 0, x: -50 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-          >
-            <ImageCard
-              src={PHscreenshot1}
-              title="Product Hunt 產品頁面"
-              alt="Product Hunt 產品介紹截圖"
-            />
-            <p className="text-sm text-slate-500 text-center font-mono">
-              產品介紹頁：標題、描述、功能截圖
-            </p>
-          </motion.div>
-
-          <motion.div
-            className="space-y-4"
-            initial={{ opacity: 0, x: 50 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.6, delay: 0.3 }}
-          >
-            <div className="glass-effect rounded-xl p-6">
-              <h3 className="text-xl font-semibold text-white mb-4 flex items-center gap-2">
-                <Eye className="w-6 h-6 text-cyan-400" />
-                觀察重點
-              </h3>
-
-              <div className="space-y-3">
-                {observations.map((item, index) => (
-                  <motion.div
-                    key={index}
-                    className="flex items-center gap-3 p-3 rounded-lg bg-slate-800/50 hover:bg-slate-800 transition-colors"
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.3, delay: 0.5 + index * 0.1 }}
-                  >
-                    <div className="p-2 rounded-lg bg-cyan-500/20 text-cyan-400">
-                      {item.icon}
-                    </div>
-                    <div className="flex-1">
-                      <p className="text-slate-300 text-sm">{item.text}</p>
-                    </div>
-                    <span className="px-2 py-1 rounded text-xs font-medium bg-slate-700 text-slate-300">
-                      {item.highlight}
-                    </span>
-                  </motion.div>
-                ))}
-              </div>
+        <motion.div
+          className="glass-effect rounded-xl p-8 max-w-3xl mx-auto"
+          initial={{ opacity: 0, scale: 0.95 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.5, delay: 0.2 }}
+        >
+          <div className="flex items-center gap-4 mb-6">
+            <div className="p-3 rounded-lg bg-gradient-to-br from-orange-500 to-red-500">
+              <Target className="w-8 h-8 text-white" />
             </div>
+            <div>
+              <h3 className="text-2xl font-bold text-white">Product Hunt 的真正價值</h3>
+              <p className="text-slate-400">不只是看產品，更是學習如何講好技術故事</p>
+            </div>
+          </div>
 
-            <motion.div
-              className="glass-effect rounded-lg p-4 border-l-4 border-purple-500"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 0.9 }}
-            >
-              <p className="text-slate-300 text-sm">
-                <span className="text-purple-400 font-semibold">Pro Tip：</span>
-                評論區比產品介紹更有價值——那裡藏著未被滿足的需求
-              </p>
-            </motion.div>
-          </motion.div>
-        </div>
+          <div className="space-y-4">
+            {learningPoints.map((point, index) => (
+              <motion.div
+                key={index}
+                className="flex items-start gap-4 p-4 rounded-lg bg-slate-800/50 hover:bg-slate-800 transition-colors"
+                initial={{ opacity: 0, x: -20 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.4, delay: 0.4 + index * 0.15 }}
+              >
+                <div className={`p-2 rounded-lg ${point.color}`}>
+                  {point.icon}
+                </div>
+                <div className="flex-1">
+                  <h4 className="text-lg font-semibold text-white mb-1">
+                    {point.title}
+                  </h4>
+                  <p className="text-slate-400 text-sm mb-2">{point.desc}</p>
+                  <p className="text-xs text-slate-500 italic">{point.value}</p>
+                </div>
+                <ArrowRight className="w-5 h-5 text-slate-600 mt-1" />
+              </motion.div>
+            ))}
+          </div>
+        </motion.div>
+
+        <motion.div
+          className="flex justify-center"
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, delay: 0.9 }}
+        >
+          <div className="glass-effect rounded-lg px-6 py-4 border-l-4 border-cyan-500">
+            <p className="text-slate-300">
+              <span className="text-cyan-400 font-semibold">學習心態：</span>
+              每個成功的產品背後，都有一個會說故事的創辦人。
+              <br />
+              學習他們的技巧，用同樣的方法推廣你的 Side Project。
+            </p>
+          </div>
+        </motion.div>
       </div>
     </div>
   );
